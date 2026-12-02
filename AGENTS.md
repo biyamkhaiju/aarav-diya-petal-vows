@@ -32,4 +32,5 @@ use the editor.
 ## Project Architecture
 
 - Keep all wedding invitation sections and ambient floral animations modular under `src/components/wedding/`, with guest RSVP confirmation stored browser-only in `localStorage` (`aarav-diya-rsvp-v1`) until a shared backend is requested.
-- Hero uses separate desktop (landscape) and mobile (portrait) artwork via <picture>, so the Buddha is never cropped on phones; keep scenery Buddhist (stupa, Newari bahal), not mixed Hindu.
+- Hero picks landscape or portrait artwork by aspect ratio (`hero-wide` variant in styles.css, mirrored by HERO_WIDE_QUERY), so phones and portrait tablets never crop the Buddha; keep scenery Buddhist (stupa, Newari bahal), not mixed Hindu.
+- Couple names use the `--font-names` (Allura) font: Great Vibes' swash capital "A" clips inside gold `background-clip: text`.

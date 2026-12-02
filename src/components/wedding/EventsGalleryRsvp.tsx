@@ -271,7 +271,7 @@ export function ThankYouSection() {
   const { ref, visible } = useReveal(0.15);
 
   return (
-    <section id="thank-you" className="wedding-section-blend flex min-h-screen items-center py-20">
+    <section id="thank-you" className="wedding-section-blend flex min-h-screen items-start pb-20 pt-24 md:items-center md:py-20">
       <img
         src={thankyouBg}
         alt="Radiant golden Buddha statue framed by blooming pink cherry blossoms and floating lotuses"
@@ -281,6 +281,10 @@ export function ThankYouSection() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-parchment/25 via-transparent to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-parchment/70 via-parchment/35 to-transparent md:hidden"
       />
       <div
         aria-hidden="true"
@@ -312,7 +316,7 @@ export function ThankYouSection() {
             <p className="font-[family-name:var(--font-display)] text-lg italic text-umber-glow sm:text-xl">
               With love,
             </p>
-            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-script)] text-4xl text-umber-glow sm:text-5xl">
+            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-names)] text-4xl text-umber-glow sm:text-5xl">
               <span>Aarav &amp; Diya</span>
               <Heart className="h-5 w-5 text-crimson" />
             </p>

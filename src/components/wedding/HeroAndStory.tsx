@@ -7,6 +7,11 @@ import { useReveal } from "../../hooks/use-reveal";
 import { OrnateStoryArch } from "./OrnateFrames";
 import { FiligreeFlourish, SectionHeading } from "./WeddingOrnaments";
 
+// Wide (landscape) screens get the desktop artwork; phones and portrait tablets get the tall one.
+// Keep in sync with the hero-wide variant in src/styles.css.
+const HERO_WIDE_QUERY = "(min-width: 768px) and (min-aspect-ratio: 5/6)";
+const BLANK_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 const HERO_SPARKLES = [
   { top: "18%", left: "62%", size: 14, delay: "0s" },
   { top: "30%", left: "78%", size: 10, delay: "0.8s" },
@@ -19,14 +24,24 @@ const HERO_SPARKLES = [
 
 export function HeroSection() {
   return (
-    <section id="home" className="wedding-section-blend flex min-h-screen items-start bg-[linear-gradient(180deg,oklch(0.52_0.12_20),oklch(0.72_0.1_25)_30%)] md:items-center md:bg-none">
+    <section id="home" className="wedding-section-blend flex min-h-screen items-start bg-[linear-gradient(180deg,oklch(0.52_0.12_20),oklch(0.72_0.1_25)_30%)] hero-wide:items-center hero-wide:bg-none">
+      {/* Portrait screens: a soft blurred copy fills the edges around the full tall artwork. */}
       <picture>
-        <source media="(max-width: 767px)" srcSet={heroBgMobile} />
+        <source media={HERO_WIDE_QUERY} srcSet={BLANK_PIXEL} />
+        <img
+          src={heroBgMobile}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl hero-wide:hidden"
+        />
+      </picture>
+      <picture>
+        <source media={`not all and ${HERO_WIDE_QUERY}`} srcSet={heroBgMobile} />
         <img
           src={heroBg}
           alt="Aarav and Diya beside a lotus lake before a golden Buddha, Boudha stupa and Newari Buddhist monasteries"
           fetchPriority="high"
-          className="absolute inset-x-0 bottom-0 h-auto w-full object-cover [mask-image:linear-gradient(to_bottom,transparent,black_15%)] md:[mask-image:none] brightness-[1.04] saturate-[1.12] md:inset-0 md:h-full md:object-[85%_35%]"
+          className="absolute bottom-0 left-1/2 h-auto w-full max-w-[48svh] -translate-x-1/2 brightness-[1.04] saturate-[1.12] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_15%),linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] hero-wide:inset-0 hero-wide:h-full hero-wide:max-w-none hero-wide:translate-x-0 hero-wide:object-cover hero-wide:object-[85%_35%] hero-wide:[mask-image:none]"
         />
       </picture>
 
@@ -60,26 +75,26 @@ export function HeroSection() {
         </svg>
       ))}
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-14 sm:px-10 md:pt-24">
-        <div className="flex max-w-md flex-col items-center text-center md:items-start md:text-left">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-14 sm:px-10 hero-wide:pt-24">
+        <div className="mx-auto flex max-w-md flex-col items-center text-center hero-wide:mx-0 hero-wide:items-start hero-wide:text-left">
           <p className="animate-hero-rise mb-2 font-[family-name:var(--font-display)] text-[11px] uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.35em] text-gold-light/90">
             Together with their families
           </p>
           <FiligreeFlourish className="animate-hero-rise mb-3 h-4 w-36 text-gold-light/90" />
 
-          <h1 className="animate-hero-rise font-[family-name:var(--font-script)] text-5xl leading-[0.98] sm:text-7xl lg:text-8xl xl:text-[7rem] [animation-delay:120ms]">
-            <span className="text-gold-shimmer inline pr-1 md:block md:pr-4">Aarav</span>
-            <span className="mx-1 inline-flex items-center justify-center gap-4 md:my-1 md:mx-0 md:flex md:justify-start">
-              <span className="hidden h-px w-14 md:inline-block bg-gradient-to-r from-transparent via-gold-light/85 to-gold-light/40 sm:w-20" />
+          <h1 className="animate-hero-rise font-[family-name:var(--font-names)] text-5xl leading-[0.98] sm:text-7xl lg:text-8xl xl:text-[7rem] [animation-delay:120ms]">
+            <span className="text-gold-shimmer inline-block hero-wide:block">Aarav</span>
+            <span className="mx-3 inline-flex items-center justify-center gap-4 hero-wide:my-1 hero-wide:mx-0 hero-wide:flex hero-wide:justify-start">
+              <span className="hidden h-px w-14 hero-wide:inline-block bg-gradient-to-r from-transparent via-gold-light/85 to-gold-light/40 sm:w-20" />
               <span className="font-[family-name:var(--font-display)] text-4xl italic font-normal text-gold-light sm:text-5xl">
                 &amp;
               </span>
-              <span className="hidden h-px w-14 md:inline-block bg-gradient-to-l from-transparent via-gold-light/85 to-gold-light/40 sm:w-20" />
+              <span className="hidden h-px w-14 hero-wide:inline-block bg-gradient-to-l from-transparent via-gold-light/85 to-gold-light/40 sm:w-20" />
             </span>
-            <span className="text-gold-shimmer inline pr-1 md:block md:pr-4">Diya</span>
+            <span className="text-gold-shimmer inline-block hero-wide:block">Diya</span>
           </h1>
 
-          <p className="animate-hero-rise mt-3 md:mt-5 font-[family-name:var(--font-display)] text-xl italic text-gold-glow sm:text-2xl [animation-delay:260ms]">
+          <p className="animate-hero-rise mt-3 hero-wide:mt-5 font-[family-name:var(--font-display)] text-xl italic text-gold-glow sm:text-2xl [animation-delay:260ms]">
             request the honour of your presence
           </p>
           <div className="animate-hero-rise mt-4 flex items-center gap-3 font-[family-name:var(--font-display)] text-gold-light [animation-delay:380ms]">
@@ -89,7 +104,7 @@ export function HeroSection() {
           </div>
           <a
             href="#rsvp"
-            className="shimmer-overlay animate-hero-rise relative mt-4 md:mt-6 overflow-hidden rounded-full border border-gold-light/70 bg-crimson/70 px-7 py-2.5 font-[family-name:var(--font-display)] text-lg text-gold-light shadow-[0_8px_28px_-6px_var(--crimson)] backdrop-blur-sm transition hover:bg-crimson/90 [animation-delay:500ms]"
+            className="shimmer-overlay animate-hero-rise relative mt-4 hero-wide:mt-6 overflow-hidden rounded-full border border-gold-light/70 bg-crimson/70 px-7 py-2.5 font-[family-name:var(--font-display)] text-lg text-gold-light shadow-[0_8px_28px_-6px_var(--crimson)] backdrop-blur-sm transition hover:bg-crimson/90 [animation-delay:500ms]"
           >
             Join the celebration ♡
           </a>
