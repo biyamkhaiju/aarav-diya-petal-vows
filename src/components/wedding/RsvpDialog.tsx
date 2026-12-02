@@ -110,7 +110,7 @@ export function RsvpDialog({ open, onOpenChange, existing, onSave }: RsvpDialogP
       <DialogContent className="parchment-arch max-h-[90vh] max-w-md overflow-y-auto rounded-3xl border-2 border-gold/75 p-6 sm:p-8">
         <DialogHeader className="items-center text-center">
           <LotusEmblem className="mx-auto h-7 w-11 text-gold-deep" />
-          <DialogTitle className="font-[family-name:var(--font-script)] text-4xl font-normal text-parchment-foreground">
+          <DialogTitle className="font-[family-name:var(--font-script)] text-4xl font-normal text-parchment-foreground [word-spacing:0.18em]">
             Celebrate With Us
           </DialogTitle>
           <DialogDescription className="font-[family-name:var(--font-display)] text-base italic text-muted-foreground">
@@ -200,7 +200,7 @@ export function RsvpDialog({ open, onOpenChange, existing, onSave }: RsvpDialogP
                   onChange={(e) => setEvents(e.target.value as RsvpDraft["events"])}
                   className="w-full rounded-xl border border-gold-deep/35 bg-parchment/85 px-3 py-2 text-sm text-parchment-foreground outline-none transition focus:border-gold-deep focus:ring-2 focus:ring-gold/40"
                 >
-                  <option value="both">Wedding & Reception</option>
+                  <option value="both">Both Events</option>
                   <option value="wedding">Wedding Only</option>
                   <option value="reception">Reception Only</option>
                 </select>
