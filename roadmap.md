@@ -1,3 +1,3 @@
-- [x] Match all six sections closely to the supplied reference, including pink-gold tone
-- [x] Wire and verify the 0–60 second music player
-- [x] Check desktop/mobile preview, tests, build, and Vercel configuration
+- [x] Audit every section at desktop, laptop, tablet, and phone sizes; fix visible clipping or cropping
+- [x] Verify navigation, gallery, music, sharing, RSVP validation, persistence, and phone form layout
+- [x] Run the automated tests and confirm the saved project and Vercel configuration are ready

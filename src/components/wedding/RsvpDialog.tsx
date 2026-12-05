@@ -118,7 +118,7 @@ export function RsvpDialog({ open, onOpenChange, existing, onSave }: RsvpDialogP
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="mt-2 space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="mt-2 space-y-4">
           <div>
             <label htmlFor="rsvp-name" className="mb-1 block text-xs font-medium tracking-wider uppercase text-muted-foreground">
               Full Name

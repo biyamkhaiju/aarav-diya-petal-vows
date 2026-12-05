@@ -198,7 +198,7 @@ export function SectionHeading({
       )}
       <p
         className={`mt-2 max-w-xl font-[family-name:var(--font-display)] text-lg italic leading-snug sm:text-2xl ${
-          tone === "gold" ? "font-medium text-gold-light [text-shadow:0_1px_3px_oklch(0.2_0.06_24_/_90%),0_2px_18px_oklch(0.18_0.05_24_/_85%)]" : "text-umber-glow"
+          tone === "gold" ? "font-semibold text-parchment-foreground [text-shadow:0_1px_10px_oklch(0.96_0.04_76_/_95%),0_2px_22px_oklch(0.96_0.04_76_/_85%)]" : "text-umber-glow"
         }`}
       >
         {subtitle}
